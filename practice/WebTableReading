@@ -1,0 +1,36 @@
+from selenium import webdriver
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+import time
+
+driver = webdriver.Chrome()
+
+driver.get("https://rahulshettyacademy.com/AutomationPractice/")
+
+driver.maximize_window()
+
+wait = WebDriverWait(driver, 30)
+
+driver.execute_script("window.scrollBy(500, 600);")
+
+# Locate the table
+table = table = wait.until(
+    EC.presence_of_element_located((By.XPATH, "//table[@name='courses']"))
+)
+
+rows = table.find_elements(By.TAG_NAME, "tr")
+print("Total Rows:", len(rows))
+
+input("Press Enter to close...")
+
+
+
+
+
+
+
+
+
+
+
